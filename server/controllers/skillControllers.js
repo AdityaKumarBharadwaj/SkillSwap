@@ -2,9 +2,6 @@ const Skill = require('../models/Skills');
 const Request = require('../models/Requests');
 const User = require('../models/Users');
 
-// @desc Get all the skills (Feed)
-// @route  GET /api/skills
-// @ access Public
 const getSkills = async (req, res) => {
     try {
         const skills = await Skill.find().populate('user', 'name location rating timeCredits').sort({createdAt: -1});
@@ -14,9 +11,6 @@ const getSkills = async (req, res) => {
     }
 };
 
-// @desc Create a skill
-// @route POST /api/skills
-// @access Private
 const createSkill = async (req, res) => {
     try {
         const { title, description, category, location} = req.body;
@@ -37,9 +31,6 @@ const createSkill = async (req, res) => {
     }
 };
 
-// @desc Delete a skill
-// @route DELETE /api/skills/:id
-// @access Private
 const deleteSkill = async (req, res) => {
     try {
         const skill = await Skill.findById(req.params.id);
@@ -62,9 +53,6 @@ const deleteSkill = async (req, res) => {
 
 // --- REQUEST CONTROLLERS ---
 
-// @desc Request a skill
-// @route POST /api/skills/:id/request
-// @access Private
 const requestSkill = async (req, res) => {
     try {
         const skillId = req.params.id;
@@ -105,28 +93,43 @@ const requestSkill = async (req, res) => {
     }
 };
 
-// @desc Update request status (Accept/Reject/Complete)
-// @route PUT /api/skills/requests/:requestId
-// @access Private
 const updateRequestStatus = async (req, res) => {
     try {
         const { status } = req.body;
+        const allowedStatuses = ['accepted', 'rejected', 'completed'];
+        if (!allowedStatuses.includes(status)) {
+            return res.status(400).json({ message: 'Invalid request status' });
+        }
+
         const request = await Request.findById(req.params.requestId).populate('requester').populate('provider');
 
         if (!request) return res.status(404).json({ message: 'Request not found' });
 
-        // Only provider can accept/reject/complete (in a real app, maybe requester completes it, but for simplicity provider marks it complete)
-        if (request.provider._id.toString() !== req.user.id && request.requester._id.toString() !== req.user.id) {
+        // Only the skill provider can accept, reject, or complete a request
+        if (request.provider._id.toString() !== req.user.id) {
             return res.status(401).json({ message: 'Not authorized' });
         }
 
-        request.status = status;
-        await request.save();
+        if ((status === 'accepted' || status === 'rejected') && request.status !== 'pending') {
+            return res.status(400).json({ message: `Cannot ${status} a request that is already ${request.status}` });
+        }
 
-        // If completed, transfer 1 Time Credit from requester to provider
+        if (status === 'completed' && request.status !== 'accepted') {
+            return res.status(400).json({ message: 'Only accepted requests can be marked completed' });
+        }
+
+        // If completed, verify credits and transfer 1 Time Credit from requester to provider
         if (status === 'completed') {
             const requester = await User.findById(request.requester._id);
             const provider = await User.findById(request.provider._id);
+
+            if (!requester || !provider) {
+                return res.status(404).json({ message: 'Request participant not found' });
+            }
+
+            if (requester.timeCredits < 1) {
+                return res.status(400).json({ message: 'Requester does not have enough Time Credits' });
+            }
 
             requester.timeCredits -= 1;
             provider.timeCredits += 1;
@@ -135,15 +138,15 @@ const updateRequestStatus = async (req, res) => {
             await provider.save();
         }
 
+        request.status = status;
+        await request.save();
+
         res.json(request);
     } catch (error) {
         res.status(500).json({ message: 'Server Error', error: error.message });
     }
 };
 
-// @desc Get user's requests (both incoming and outgoing)
-// @route GET /api/skills/requests/me
-// @access Private
 const getMyRequests = async (req, res) => {
     try {
         const incoming = await Request.find({ provider: req.user.id }).populate('requester', 'name').populate('skill', 'title');

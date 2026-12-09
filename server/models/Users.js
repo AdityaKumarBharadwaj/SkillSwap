@@ -55,10 +55,10 @@ userSchema.methods.matchPassword = async function(enteredPassword) {
 
 // 2. Encrypt password before saving
 // This runs automatically every time we save a user
-userSchema.pre('save', async function(next) {
+userSchema.pre('save', async function() {
     // If password is not modified, then skip hashing (e.g, if just updating email)
-    if(!this.isModified('password')) {
-        return next();
+    if (!this.isModified('password')) {
+        return;
     }
     // Salt is random data added to make hash even more stronger
     const salt = await bcrypt.genSalt(10);

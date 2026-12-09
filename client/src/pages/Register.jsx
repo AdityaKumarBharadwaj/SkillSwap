@@ -40,80 +40,73 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-[calc(100vh-64px)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      {/* Premium Background Elements */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-y-0 w-full h-full bg-transparent"></div>
-        <div className="absolute top-0 left-0 -ml-20 -mt-20 w-72 h-72 rounded-full bg-indigo-300 opacity-20 blur-3xl"></div>
-        <div className="absolute bottom-0 right-0 -mr-20 -mb-20 w-72 h-72 rounded-full bg-purple-300 opacity-20 blur-3xl"></div>
-      </div>
-
+    <div className="min-h-[calc(100vh-64px)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <motion.div 
-        initial={{ opacity: 0, scale: 0.95 }}
+        initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5 }}
-        className="max-w-md w-full space-y-8 glass p-10 rounded-3xl shadow-2xl z-10"
+        transition={{ duration: 0.35 }}
+        className="max-w-md w-full space-y-8 bg-[#131417] border border-zinc-800 p-8 sm:p-10 rounded-2xl shadow-2xl shadow-black/40"
       >
         <div className="text-center">
-          <h2 className="text-3xl font-extrabold text-gray-900 tracking-tight">Join the Community</h2>
-          <p className="mt-2 text-sm text-gray-600 font-medium">
+          <h2 className="text-2xl font-bold text-zinc-100 tracking-tight">Join the Community</h2>
+          <p className="mt-2 text-sm text-zinc-400">
             Start earning time credits today
           </p>
         </div>
 
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div className="space-y-5">
+        <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
+          <div className="space-y-4">
             <div className="relative group">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-indigo-600 transition-colors">
-                <User className="h-5 w-5" />
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500 group-focus-within:text-zinc-200 transition-colors">
+                <User className="h-4 w-4" />
               </div>
               <input
                 name="name"
                 type="text"
                 required
-                className="appearance-none block w-full pl-11 px-4 py-3.5 border border-gray-200 rounded-xl placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/50 focus:border-indigo-600 bg-white/50 backdrop-blur-sm sm:text-sm transition-all"
+                className="appearance-none block w-full pl-10 px-4 py-3 border border-zinc-800 rounded-lg placeholder-zinc-500 text-zinc-100 focus:outline-none focus:border-zinc-600 bg-[#0B0C0E] sm:text-sm transition-colors"
                 placeholder="Full Name"
                 onChange={handleChange}
               />
             </div>
 
             <div className="relative group">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-indigo-600 transition-colors">
-                <Mail className="h-5 w-5" />
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500 group-focus-within:text-zinc-200 transition-colors">
+                <Mail className="h-4 w-4" />
               </div>
               <input
                 name="email"
                 type="email"
                 required
-                className="appearance-none block w-full pl-11 px-4 py-3.5 border border-gray-200 rounded-xl placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/50 focus:border-indigo-600 bg-white/50 backdrop-blur-sm sm:text-sm transition-all"
+                className="appearance-none block w-full pl-10 px-4 py-3 border border-zinc-800 rounded-lg placeholder-zinc-500 text-zinc-100 focus:outline-none focus:border-zinc-600 bg-[#0B0C0E] sm:text-sm transition-colors"
                 placeholder="Email address"
                 onChange={handleChange}
               />
             </div>
 
             <div className="relative group">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-indigo-600 transition-colors">
-                <Lock className="h-5 w-5" />
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500 group-focus-within:text-zinc-200 transition-colors">
+                <Lock className="h-4 w-4" />
               </div>
               <input
                 name="password"
                 type="password"
                 required
-                className="appearance-none block w-full pl-11 px-4 py-3.5 border border-gray-200 rounded-xl placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/50 focus:border-indigo-600 bg-white/50 backdrop-blur-sm sm:text-sm transition-all"
+                className="appearance-none block w-full pl-10 px-4 py-3 border border-zinc-800 rounded-lg placeholder-zinc-500 text-zinc-100 focus:outline-none focus:border-zinc-600 bg-[#0B0C0E] sm:text-sm transition-colors"
                 placeholder="Password (min 6 chars)"
                 onChange={handleChange}
               />
             </div>
 
             <div className="relative group">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-indigo-600 transition-colors">
-                <MapPin className="h-5 w-5" />
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500 group-focus-within:text-zinc-200 transition-colors">
+                <MapPin className="h-4 w-4" />
               </div>
               <input
                 name="location"
                 type="text"
                 required
-                className="appearance-none block w-full pl-11 px-4 py-3.5 border border-gray-200 rounded-xl placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/50 focus:border-indigo-600 bg-white/50 backdrop-blur-sm sm:text-sm transition-all"
+                className="appearance-none block w-full pl-10 px-4 py-3 border border-zinc-800 rounded-lg placeholder-zinc-500 text-zinc-100 focus:outline-none focus:border-zinc-600 bg-[#0B0C0E] sm:text-sm transition-colors"
                 placeholder="Neighborhood (e.g. Downtown)"
                 onChange={handleChange}
               />
@@ -123,7 +116,7 @@ const Register = () => {
           <button
             type="submit"
             disabled={loading}
-            className="group relative w-full flex justify-center items-center py-3.5 px-4 border border-transparent text-sm font-bold rounded-xl text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600 transition-all shadow-lg shadow-indigo-200 disabled:opacity-70"
+            className="group relative w-full flex justify-center items-center py-3 px-4 border border-transparent text-sm font-semibold rounded-lg text-zinc-950 bg-zinc-100 hover:bg-white focus:outline-none transition-colors disabled:opacity-60 cursor-pointer"
           >
             {loading ? "Creating Account..." : "Create Account"}
             {!loading && <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />}
@@ -131,9 +124,9 @@ const Register = () => {
         </form>
 
         <div className="text-center mt-6">
-          <p className="text-sm text-gray-600 font-medium">
+          <p className="text-sm text-zinc-400">
             Already have an account?{' '}
-            <Link to="/login" className="text-indigo-600 hover:text-indigo-500 font-bold transition-colors">
+            <Link to="/login" className="text-zinc-100 hover:text-emerald-400 font-semibold transition-colors">
               Sign in instead
             </Link>
           </p>

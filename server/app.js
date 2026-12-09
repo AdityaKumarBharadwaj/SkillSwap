@@ -6,6 +6,7 @@ const path = require('path');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const skillRoutes = require('./routes/skillRoutes');
+const chatRoutes = require('./routes/chatRoutes');
 
 // Load env variables
 dotenv.config();
@@ -22,23 +23,12 @@ app.use(cors());
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/skills', skillRoutes);
+app.use('/api/chat', chatRoutes);
 
-// Serve frontend (only in production)
-if (process.env.NODE_ENV === 'production') {
-    const clientPath = path.join(__dirname, '../client/dist');
 
-    app.use(express.static(clientPath));
-
-    // fallback for React routes
-    app.use((req, res) => {
-        res.sendFile(path.join(clientPath, 'index.html'));
-    });
-} else {
-    // simple test route
-    app.get('/', (req, res) => {
-        res.send('API is running...');
-    });
-}
+app.get('/', (req, res) => {
+    res.send('API is running...');
+});
 
 // Start server
 const PORT = process.env.PORT || 10000;

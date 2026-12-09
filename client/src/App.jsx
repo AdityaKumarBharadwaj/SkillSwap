@@ -18,6 +18,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import AddSkill from './pages/AddSkill';
 import Profile from './pages/Profile';
+import Chatbot from './components/Chatbot';
 import heroBgImage from './assets/hero_bg_image.png';
 
 /**
@@ -37,9 +38,9 @@ const App = () => {
       */}
       <AuthProvider>
         <Router>
-          {/* Main Layout Container: Ensures full height and consistent background */}
+          {/* Main Layout Container: Ensures full height and consistent dark background */}
           <div 
-            className="min-h-screen font-sans relative"
+            className="min-h-screen font-sans relative bg-[#0B0C0E] text-zinc-100"
             style={{ 
               backgroundImage: `url(${heroBgImage})`, 
               backgroundSize: 'cover', 
@@ -47,11 +48,20 @@ const App = () => {
               backgroundAttachment: 'fixed' 
             }}
           >
-            {/* Light overlay to ensure text readability */}
-            <div className="absolute inset-0 bg-white/60 backdrop-blur-sm z-0 pointer-events-none"></div>
+            {/* Deep charcoal scrim for clean contrast */}
+            <div className="absolute inset-0 bg-[#0B0C0E]/92 z-0 pointer-events-none"></div>
             
             <div className="relative z-10">
-              <Toaster position="top-right" />
+              <Toaster
+                position="top-right"
+                toastOptions={{
+                  style: {
+                    background: '#18181b',
+                    color: '#f4f4f5',
+                    border: '1px solid #27272a',
+                  },
+                }}
+              />
               
               {/* Navigation Bar: Persists across all pages */}
               <Navbar />
@@ -68,6 +78,8 @@ const App = () => {
               <Route path='/profile' element={<Profile />} />
             </Routes>
             </div>
+
+            <Chatbot />
             
           </div>
         </Router>

@@ -8,9 +8,6 @@ const generateToken = (id) => {
     });
 };
 
-// @desc Register a new user
-// @ route POST/api/auth/register
-// @access Public
 const registerUser = async (req, res) => {
     const {name, email, password, location} = req.body;
 
@@ -41,16 +38,13 @@ const registerUser = async (req, res) => {
             name: user.name,
             email: user.email,
             location: user.location,
+            timeCredits: user.timeCredits,
             token: generateToken(user._id),
         });
     }else {
         res.status(400).json({message: 'Invalid user data'});
     }
 };
-
-// @desc  Auth user and get token
-// @route POST /api/auth/login
-// @access Public
 
 const loginUser = async (req, res) => {
     const { email, password } = req.body;
@@ -64,7 +58,9 @@ const loginUser = async (req, res) => {
         res.json({
             _id: user._id,
             name: user.name,
+            email: user.email,
             location: user.location,
+            timeCredits: user.timeCredits,
             token: generateToken(user._id),
         });
     }else {
